@@ -1,0 +1,7 @@
+__pycache__/
+*.pyc
+.venv/
+venv/
+report.json
+vaultscrub-report.json
+*.partial

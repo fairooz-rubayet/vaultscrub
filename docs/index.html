@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>VaultScrub — find &amp; redact secrets in your files, 100% offline</title>
+<meta name="description" content="Free, open-source, zero-dependency Python tool that finds emails, cards, Aadhaar/PAN, API keys and passwords in your files and redacts them. Nothing leaves your machine.">
+<style>
+  :root { color-scheme: dark; }
+  * { box-sizing: border-box; }
+  body { margin:0; font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; background:#0b1220; color:#e6edf7; line-height:1.6; }
+  .wrap { max-width: 880px; margin: 0 auto; padding: 3rem 1.25rem 4rem; }
+  h1 { font-size: 2.6rem; margin: 0 0 .4rem; }
+  .tag { font-size: 1.2rem; color:#9fb4d8; margin: 0 0 1.6rem; }
+  .badge { display:inline-block; background:#123524; color:#7ee2a8; padding:.15rem .6rem; border-radius:999px; font-size:.85rem; margin-right:.4rem; }
+  .cta a { display:inline-block; background:#2f6fed; color:#fff; text-decoration:none; padding:.7rem 1.3rem; border-radius:.6rem; margin-right:.6rem; font-weight:600; }
+  .cta a.secondary { background:#1b2a45; }
+  pre { background:#0e1a30; border:1px solid #22355a; border-radius:.6rem; padding:1rem 1.1rem; overflow-x:auto; }
+  code { font-family: ui-monospace, Consolas, monospace; font-size:.92rem; }
+  ul { padding-left: 1.2rem; }
+  h2 { margin-top: 2.4rem; }
+  .muted { color:#9fb4d8; }
+  footer { margin-top: 3rem; color:#9fb4d8; font-size:.9rem; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>🔐 VaultScrub</h1>
+  <p class="tag">Find and redact secrets &amp; personal data in your files — <strong>100% offline</strong>.</p>
+  <p>
+    <span class="badge">free &amp; open source (MIT)</span>
+    <span class="badge">zero dependencies</span>
+    <span class="badge">Python 3.9+</span>
+    <span class="badge">no uploads · no telemetry · no account</span>
+  </p>
+  <p class="cta">
+    <a href="https://github.com/jayemabu-spec/vaultscrub">⭐ View on GitHub</a>
+    <a class="secondary" href="https://github.com/jayemabu-spec/vaultscrub#install">⬇ Download &amp; install</a>
+  </p>
+
+  <h2>What it finds</h2>
+  <ul>
+    <li>Emails, phone numbers, payment cards (Luhn-checked)</li>
+    <li>Aadhaar &amp; PAN numbers, US SSNs</li>
+    <li>AWS keys, GitHub tokens, OpenAI keys, private-key blocks</li>
+    <li>Passwords / API keys written in code &amp; config (`password = "…"`)</li>
+    <li>IPv4 addresses (opt-in)</li>
+  </ul>
+  <p>Reports show only masked previews like <code>a***@e***.com</code> — never the full secret.</p>
+
+  <h2>Quick start</h2>
+<pre><code>git clone https://github.com/jayemabu-spec/vaultscrub.git
+cd vaultscrub
+
+# scan a folder
+python vaultscrub.py scan ./my-folder
+
+# write a redacted copy you can safely share
+python vaultscrub.py redact ./my-folder --out ./my-folder-redacted
+
+# try the built-in demo (fake data only)
+python vaultscrub.py demo</code></pre>
+
+  <h2>Why offline matters</h2>
+  <p class="muted">A privacy tool shouldn't ask you to upload the very files that contain your
+  secrets. VaultScrub is a single Python file using only the standard library — it reads
+  your files, reports masked findings locally, and writes redacted copies. That's all.</p>
+
+  <footer>
+    VaultScrub is free software under the MIT license. Pattern-based detection can have
+    false positives and misses — always review redacted output before sharing.
+  </footer>
+</div>
+</body>
+</html>
