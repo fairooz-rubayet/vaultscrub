@@ -8,7 +8,7 @@ passwords in plain sight — then can produce a redacted copy you can safely
 share, commit, or archive. It runs entirely on your machine with a single
 Python file: **no dependencies, no accounts, no uploads, no telemetry.**
 
-🌐 **Project page:** https://jayemabu-spec.github.io/vaultscrub/
+🌐 **Project page:** https://fairooz-rubayet.github.io/vaultscrub/
 
 ## Detect
 
@@ -35,7 +35,7 @@ VaultScrub never prints the full secret it found.
 Nothing to install beyond Python 3.9+:
 
 ```bash
-git clone https://github.com/jayemabu-spec/vaultscrub.git
+git clone https://github.com/fairooz-rubayet/vaultscrub.git
 cd vaultscrub
 python vaultscrub.py --help
 ```
